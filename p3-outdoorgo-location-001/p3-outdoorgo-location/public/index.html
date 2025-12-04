@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutdoorGo Location - Location d'équipements outdoor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header avec navigation -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <h1><i class="fas fa-mountain"></i> OutdoorGo Location</h1>
+        </div>
+        <nav>
+          <a href="index.html" class="active">Accueil</a>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="panier.html"><i class="fas fa-shopping-cart"></i> Panier</a>
+          <a href="compte.html"><i class="fas fa-user"></i> Mon compte</a>
+        </nav>
+        <div class="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bannière principale -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>L'aventure commence ici</h1>
+      <p>Location d'équipements outdoor de qualité pour toutes vos explorations</p>
+      <div class="hero-buttons">
+        <a href="catalogue.html" class="btn btn-primary">Découvrir nos produits</a>
+        <a href="#how-it-works" class="btn btn-secondary">Comment ça marche</a>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+  </section>
+
+  <!-- Section catégories -->
+  <section class="categories">
+    <div class="container">
+      <h2>Nos catégories d'équipements</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-hiking"></i>
+          </div>
+          <h3>Randonnée</h3>
+          <p>Chaussures, bâtons, sacs à dos et équipements de randonnée</p>
+          <a href="catalogue.html?category=randonnee" class="category-link">Voir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-campground"></i>
+          </div>
+          <h3>Camping</h3>
+          <p>Tentes, sacs de couchage, réchauds et matériel de camping</p>
+          <a href="catalogue.html?category=camping" class="category-link">Voir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-bicycle"></i>
+          </div>
+          <h3>Vélo</h3>
+          <p>VTT, vélos de route et accessoires cyclistes</p>
+          <a href="catalogue.html?category=velo" class="category-link">Voir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-snowflake"></i>
+          </div>
+          <h3>Sports d'hiver</h3>
+          <p>Ski, snowboard et équipements pour la montagne</p>
+          <a href="catalogue.html?category=hiver" class="category-link">Voir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section fonctionnement -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <h2>Comment ça marche</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Choisissez vos équipements</h3>
+            <p>Parcourez notre catalogue et sélectionnez les équipements dont vous avez besoin</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Réservez en ligne</h3>
+            <p>Indiquez vos dates de location et finalisez votre réservation</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Récupérez votre matériel</h3>
+            <p>Venez chercher vos équipements dans notre magasin ou optez pour la livraison</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Profitez de l'aventure</h3>
+            <p>Partez explorer la nature avec du matériel de qualité</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section produits populaires -->
+  <section class="popular-products">
+    <div class="container">
+      <h2>Nos produits populaires</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tente de camping">
+          </div>
+          <div class="product-info">
+            <h3>Tente 4 places</h3>
+            <p>Idéale pour les familles et les groupes</p>
+            <div class="product-price">
+              <span class="price">35$CAD/jour</span>
+            </div>
+            <a href="#" class="btn btn-outline">Réserver</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="VTT">
+          </div>
+          <div class="product-info">
+            <h3>VTT tout-suspendu</h3>
+            <p>Pour les sentiers techniques et les descentes</p>
+            <div class="product-price">
+              <span class="price">55$CAD/jour</span>
+            </div>
+            <a href="#" class="btn btn-outline">Réserver</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1551524165-23c6e47ff0c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Ski">
+          </div>
+          <div class="product-info">
+            <h3>Pack ski adulte</h3>
+            <p>Skis, bâtons et chaussures inclus</p>
+            <div class="product-price">
+              <span class="price">48$CAD/jour</span>
+            </div>
+            <a href="#" class="btn btn-outline">Réserver</a>
+          </div>
+        </div>
+      </div>
+      <div class="view-all">
+        <a href="catalogue.html" class="btn btn-primary">Voir tout le catalogue</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section témoignages -->
+  <section class="testimonials">
+    <div class="container">
+      <h2>Ce que disent nos clients</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="testimonial-content">
+            <p>"Matériel de qualité et service impeccable. Je recommande vivement OutdoorGo pour toutes mes aventures !"</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="author-info">
+              <h4>Marie L.</h4>
+              <p>Randonneuse passionnée</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-content">
+            <p>"Location facile et rapide. Les VTT étaient en parfait état et nous ont permis de profiter pleinement de notre week-end."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="author-info">
+              <h4>Thomas D.</h4>
+              <p>Cycliste amateur</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-content">
+            <p>"Équipement de camping complet et en excellent état. Nous reviendrons certainement pour notre prochaine escapade."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="author-info">
+              <h4>Sophie et Marc</h4>
+              <p>Famille en vadrouille</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-content">
+        <h2>Restez informé</h2>
+        <p>Inscrivez-vous à notre newsletter pour recevoir nos offres spéciales et conseils d'aventure</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Votre adresse email" required>
+          <button type="submit" class="btn btn-primary">S'inscrire</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3><i class="fas fa-mountain"></i> OutdoorGo Location</h3>
+          <p>Votre partenaire pour toutes vos aventures en plein air. Location d'équipements de qualité depuis 2010.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Liens rapides</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="catalogue.html">Catalogue</a></li>
+            <li><a href="panier.html">Panier</a></li>
+            <li><a href="compte.html">Mon compte</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Adventure Street, Montréal, QC H3A 1A1</li>
+            <li><i class="fas fa-phone"></i> +1 (514) 123-4567</li>
+            <li><i class="fas fa-envelope"></i> contact@outdoorgo.ca</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Horaires</h4>
+          <ul>
+            <li>Lun - Ven: 9h - 19h</li>
+            <li>Sam: 9h - 18h</li>
+            <li>Dim: 10h - 17h</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 OutdoorGo Location. Tous droits réservés.</p>
+        <p>Ce site est un projet pédagogique construit avec Node.js, Express et MongoDB.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

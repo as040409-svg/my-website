@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panneau Admin - OutdoorGo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    header { background: #2c3e50; color: white; padding: 20px 0; margin-bottom: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 1.8rem; }
+    header a { color: white; text-decoration: none; transition: opacity 0.3s; }
+    header a:hover { opacity: 0.8; }
+    
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #ddd; }
+    .tab-btn { padding: 12px 20px; background: none; border: none; cursor: pointer; font-size: 16px; color: #666; border-bottom: 3px solid transparent; transition: all 0.3s; }
+    .tab-btn.active { color: #2c3e50; border-bottom-color: #2c3e50; font-weight: bold; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; font-family: inherit; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #2c3e50; }
+    textarea { resize: vertical; min-height: 80px; }
+    
+    button { padding: 10px 20px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; transition: background 0.3s; }
+    button:hover { background: #34495e; }
+    button.danger { background: #e74c3c; }
+    button.danger:hover { background: #c0392b; }
+    button.success { background: #27ae60; }
+    button.success:hover { background: #229954; }
+    button.small { padding: 6px 12px; font-size: 12px; }
+    
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    
+    table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; border-radius: 5px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    th { background: #2c3e50; color: white; padding: 12px; text-align: left; }
+    td { padding: 12px; border-bottom: 1px solid #eee; }
+    tr:hover { background: #f9f9f9; }
+    .action-btns { display: flex; gap: 5px; }
+    .action-btns button { padding: 6px 12px; font-size: 12px; }
+    
+    .alert { padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+    .alert.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .alert.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    .alert.info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+    .modal.active { display: flex; }
+    .modal-content { background: white; padding: 30px; border-radius: 8px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .modal-header h2 { margin: 0; }
+    .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #666; }
+    .close-btn:hover { color: #333; }
+    
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
+    .stat-card { background: white; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+    .stat-card h3 { color: #666; font-size: 14px; margin-bottom: 10px; }
+    .stat-card .value { font-size: 32px; font-weight: bold; color: #2c3e50; }
+    
+    .empty-state { text-align: center; padding: 40px; color: #999; background: white; border-radius: 5px; }
+    
+    .form-section { background: white; padding: 20px; border-radius: 5px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    
+    .status-badge { padding: 5px 10px; border-radius: 3px; font-size: 12px; font-weight: bold; }
+    .status-badge.active { background: #d4edda; color: #155724; }
+    .status-badge.inactive { background: #f8d7da; color: #721c24; }
+    .status-badge.pending { background: #fff3e0; color: #ef6c00; }
+    .status-badge.confirmed { background: #e3f2fd; color: #1565c0; }
+    
+    .description-cell { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🔐 Panneau Administrateur</h1>
+      <div>
+        <span>Admin Strateur</span> | 
+        <a href="#" onclick="logout()">Déconnexion</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="alertBox"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('equipments')">📦 Équipements</button>
+      <button class="tab-btn" onclick="switchTab('reservations')">📅 Réservations</button>
+      <button class="tab-btn" onclick="switchTab('users')">👥 Utilisateurs</button>
+    </div>
+
+    <!-- TAB 1: ÉQUIPEMENTS -->
+    <div id="equipments" class="tab-content active">
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total d'équipements</h3>
+          <div class="value" id="equipmentCount">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Équipements disponibles</h3>
+          <div class="value" id="availableCount">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Valeur du catalogue</h3>
+          <div class="value" id="catalogValue">0€</div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Ajouter un nouvel équipement</h2>
+        <form id="equipmentForm" onsubmit="handleAddEquipment(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="equipName">Nom de l'équipement *</label>
+              <input type="text" id="equipName" required>
+            </div>
+            <div class="form-group">
+              <label for="equipCategory">Catégorie *</label>
+              <select id="equipCategory" required>
+                <option value="">-- Sélectionner --</option>
+                <option value="Tente">Tente</option>
+                <option value="Sac à dos">Sac à dos</option>
+                <option value="Vélo">Vélo</option>
+                <option value="Ski">Ski</option>
+                <option value="Escalade">Escalade</option>
+                <option value="Camping">Camping</option>
+                <option value="Kayak">Kayak</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="equipPrice">Prix (€) *</label>
+              <input type="number" id="equipPrice" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="equipQuantity">Quantité disponible *</label>
+              <input type="number" id="equipQuantity" min="0" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="equipDescription">Description</label>
+            <textarea id="equipDescription" placeholder="Détails sur l'équipement..."></textarea>
+          </div>
+          <button type="submit" class="success">➕ Ajouter l'équipement</button>
+        </form>
+      </div>
+
+      <h2>Liste des équipements</h2>
+      <div id="equipmentTableContainer">
+        <div class="empty-state">
+          <p>Chargement du catalogue...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: RÉSERVATIONS -->
+    <div id="reservations" class="tab-content">
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total réservations</h3>
+          <div class="value" id="totalReservations">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>En attente</h3>
+          <div class="value" id="pendingReservations">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Confirmées</h3>
+          <div class="value" id="confirmedReservations">0</div>
+        </div>
+      </div>
+
+      <h2>Gestion des réservations</h2>
+      <div id="reservationsTableContainer">
+        <div class="empty-state">
+          <p>Chargement des réservations...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: UTILISATEURS -->
+    <div id="users" class="tab-content">
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total utilisateurs</h3>
+          <div class="value" id="totalUsers">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Administrateurs</h3>
+          <div class="value" id="adminUsers">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Utilisateurs actifs</h3>
+          <div class="value" id="activeUsers">0</div>
+        </div>
+      </div>
+
+      <h2>Liste des utilisateurs</h2>
+      <div id="usersTableContainer">
+        <div class="empty-state">
+          <p>Chargement des utilisateurs...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal pour éditer équipement -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Éditer l'équipement</h2>
+        <button class="close-btn" onclick="closeModal('editModal')">✕</button>
+      </div>
+      <form id="editEquipmentForm" onsubmit="handleEditEquipment(event)">
+        <input type="hidden" id="editEquipId">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editEquipName">Nom *</label>
+            <input type="text" id="editEquipName" required>
+          </div>
+          <div class="form-group">
+            <label for="editEquipCategory">Catégorie *</label>
+            <select id="editEquipCategory" required>
+              <option value="Tente">Tente</option>
+              <option value="Sac à dos">Sac à dos</option>
+              <option value="Vélo">Vélo</option>
+              <option value="Ski">Ski</option>
+              <option value="Escalade">Escalade</option>
+              <option value="Camping">Camping</option>
+              <option value="Kayak">Kayak</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editEquipPrice">Prix (€) *</label>
+            <input type="number" id="editEquipPrice" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="editEquipQuantity">Quantité *</label>
+            <input type="number" id="editEquipQuantity" min="0" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editEquipDescription">Description</label>
+          <textarea id="editEquipDescription"></textarea>
+        </div>
+        <button type="submit" class="success">💾 Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal pour éditer réservation -->
+  <div id="editReservationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Éditer la réservation</h2>
+        <button class="close-btn" onclick="closeModal('editReservationModal')">✕</button>
+      </div>
+      <form id="editReservationForm" onsubmit="handleEditReservation(event)">
+        <input type="hidden" id="editResId">
+        <div class="form-group">
+          <label for="editResStatus">Statut</label>
+          <select id="editResStatus">
+            <option value="pending">En attente</option>
+            <option value="confirmed">Confirmée</option>
+            <option value="completed">Complétée</option>
+            <option value="cancelled">Annulée</option>
+          </select>
+        </div>
+        <button type="submit" class="success">💾 Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal pour voir les détails de l'équipement -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="detailsTitle">Détails de l'équipement</h2>
+        <button class="close-btn" onclick="closeModal('detailsModal')">✕</button>
+      </div>
+      <div style="padding: 20px;">
+        <div class="form-group">
+          <label><strong>Nom :</strong></label>
+          <p id="detailsName"></p>
+        </div>
+        <div class="form-group">
+          <label><strong>Catégorie :</strong></label>
+          <p id="detailsCategory"></p>
+        </div>
+        <div class="form-group">
+          <label><strong>Prix (€/jour) :</strong></label>
+          <p id="detailsPrice"></p>
+        </div>
+        <div class="form-group">
+          <label><strong>Quantité disponible :</strong></label>
+          <p id="detailsQuantity"></p>
+        </div>
+        <div class="form-group">
+          <label><strong>Valeur totale :</strong></label>
+          <p id="detailsValue"></p>
+        </div>
+        <div class="form-group">
+          <label><strong>Description :</strong></label>
+          <p id="detailsDescription" style="line-height: 1.6; color: #666;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let equipments = [];
+    let reservations = [];
+    let users = [];
+    let locations = [];
+
+    // ===== DONNÉES PRÉDÉFINIES =====
+    const DEFAULT_EQUIPMENTS = [
+      { id: '1', name: 'Tente 4 places', category: 'Tente', price: 25.00, description: 'Tente spacieuse pour 4 personnes, imperméable et facile à monter. Idéale pour le camping en famille.' },
+      { id: '2', name: 'Sac à dos 60L', category: 'Sac à dos', price: 18.00, description: 'Grand sac à dos 60L avec compartiments multiples, sangles ergonomiques et housse de pluie incluse.' },
+      { id: '3', name: 'Vélo VTT', category: 'Vélo', price: 35.00, description: 'VTT robuste avec suspension avant, pneus tout-terrain et freins hydrauliques pour une bonne adhérence.' },
+      { id: '4', name: 'Skis alpins', category: 'Ski', price: 40.00, description: 'Skis alpins haute performance avec fixations de sécurité, adaptés à tous les niveaux sur piste.' },
+      { id: '5', name: 'Harnais escalade', category: 'Escalade', price: 15.00, description: 'Harnais complet avec boucles de cuisse rembourrées, idéal pour l\'escalade en salle et en plein air.' },
+      { id: '6', name: 'Sac de couchage', category: 'Camping', price: 12.00, description: 'Sac de couchage 3 saisons, isolant thermique 800g, compact et léger, température confortable jusqu\'à -5°C.' },
+      { id: '7', name: 'Kayak', category: 'Kayak', price: 50.00, description: 'Kayak stable et manœuvrable pour 1-2 personnes, équipé de pagaies et gilet de sauvetage.' },
+      { id: '8', name: 'Snowboard', category: 'Ski', price: 45.00, description: 'Snowboard freestyle/all-mountain avec fixations ajustables, parfait pour les débutants et experts.' },
+      { id: '9', name: 'Chaussures randonnée', category: 'Escalade', price: 20.00, description: 'Chaussures de randonnée légères avec semelles anti-glisse, confortables pour les longues distances.' },
+      { id: '10', name: 'Kit pêche complet', category: 'Camping', price: 22.00, description: 'Kit complet avec canne, moulinet, hameçons et leurres variés pour la pêche en rivière ou lac.' },
+      { id: '11', name: 'Tente auvent camping-car', category: 'Camping', price: 80.00, description: 'Tente auvent pour camping-car/fourgon, facile à installer, protège du soleil et de la pluie.' },
+      { id: '12', name: 'Bouteille plongée', category: 'Kayak', price: 60.00, description: 'Bouteille de plongée 12L certifiée, remplie et prête à l\'emploi, avec détendeur inclus.' }
+    ];
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+      
+      if (tabName === 'equipments') loadEquipments();
+      else if (tabName === 'reservations') loadReservations();
+      else if (tabName === 'users') loadUsers();
+    }
+
+    function showAlert(message, type = 'info') {
+      const alertBox = document.getElementById('alertBox');
+      const alert = document.createElement('div');
+      alert.className = `alert ${type}`;
+      alert.textContent = message;
+      alertBox.appendChild(alert);
+      setTimeout(() => alert.remove(), 5000);
+    }
+
+    // Fonction pour générer quantité aléatoire (0-30)
+    function getRandomQuantity() {
+      return Math.floor(Math.random() * 31); // 0 à 30
+    }
+
+    // Fonction pour initialiser les équipements par défaut
+    function initializeDefaultEquipments() {
+      const stored = localStorage.getItem('equipments');
+      if (!stored || JSON.parse(stored).length === 0) {
+        // Assigner quantités aléatoires aux équipements prédéfinis
+        const equipmentsWithQty = DEFAULT_EQUIPMENTS.map(e => ({
+          ...e,
+          quantity: getRandomQuantity()
+        }));
+        localStorage.setItem('equipments', JSON.stringify(equipmentsWithQty));
+        showAlert('✅ 12 équipements prédéfinis chargés avec quantités aléatoires', 'success');
+      }
+    }
+
+    // ===== ÉQUIPEMENTS =====
+    async function loadEquipments() {
+      try {
+        // Essayer de récupérer depuis l'API
+        const res = await fetch('/api/equipment', { credentials: 'include' });
+        if (res.ok) {
+          equipments = await res.json();
+          // Assigner quantités aléatoires si manquantes
+          equipments = equipments.map(e => ({
+            ...e,
+            quantity: e.quantity !== undefined ? e.quantity : getRandomQuantity()
+          }));
+        } else {
+          // Sinon récupérer depuis localStorage
+          equipments = JSON.parse(localStorage.getItem('equipments') || '[]');
+          // Si localStorage est vide, initialiser avec les équipements par défaut
+          if (equipments.length === 0) {
+            initializeDefaultEquipments();
+            equipments = JSON.parse(localStorage.getItem('equipments') || '[]');
+          }
+          // Assigner quantités aléatoires si manquantes
+          equipments = equipments.map(e => ({
+            ...e,
+            quantity: e.quantity !== undefined ? e.quantity : getRandomQuantity()
+          }));
+        }
+      } catch (err) {
+        // En cas d'erreur, utiliser localStorage
+        equipments = JSON.parse(localStorage.getItem('equipments') || '[]');
+        if (equipments.length === 0) {
+          initializeDefaultEquipments();
+          equipments = JSON.parse(localStorage.getItem('equipments') || '[]');
+        }
+        // Assigner quantités aléatoires si manquantes
+        equipments = equipments.map(e => ({
+          ...e,
+          quantity: e.quantity !== undefined ? e.quantity : getRandomQuantity()
+        }));
+        console.warn('API indisponible, utilisation du localStorage:', err);
+      }
+      renderEquipmentTable(equipments);
+      updateEquipmentStats(equipments);
+    }
+
+    function updateEquipmentStats(items) {
+      // Total d'équipements (nombre de types)
+      const totalEquipments = items.length;
+      document.getElementById('equipmentCount').textContent = totalEquipments;
+      
+      // Total disponible (somme des quantités)
+      const totalAvailable = items.reduce((sum, e) => sum + (parseInt(e.quantity) || 0), 0);
+      document.getElementById('availableCount').textContent = totalAvailable;
+      
+      // Valeur totale du catalogue
+      const totalValue = items.reduce((sum, e) => {
+        const price = parseFloat(e.price) || 0;
+        const qty = parseInt(e.quantity) || 0;
+        return sum + (price * qty);
+      }, 0);
+      document.getElementById('catalogValue').textContent = totalValue.toFixed(2) + '€';
+    }
+
+    function renderEquipmentTable(items) {
+      const container = document.getElementById('equipmentTableContainer');
+      if (items.length === 0) {
+        container.innerHTML = '<div class="empty-state"><p>Aucun équipement pour le moment.</p></div>';
+        return;
+      }
+      let html = '<table><thead><tr><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Quantité</th><th>Valeur</th><th>Description</th><th>Actions</th></tr></thead><tbody>';
+      items.forEach(e => {
+        const itemId = e._id || e.id;
+        const price = parseFloat(e.price) || 0;
+        const qty = parseInt(e.quantity) || 0;
+        const itemValue = (price * qty).toFixed(2);
+        const description = e.description ? e.description.substring(0, 50) + '...' : 'N/A';
+        html += `<tr>
+          <td>${e.name || 'N/A'}</td>
+          <td>${e.category || 'N/A'}</td>
+          <td>${price.toFixed(2)}€</td>
+          <td><strong>${qty}</strong></td>
+          <td>${itemValue}€</td>
+          <td class="description-cell" title="${e.description || 'N/A'}">${description}</td>
+          <td class="action-btns">
+            <button class="small" onclick="viewDetails('${itemId}')" style="background: #3498db; color: white;">👁️ Voir</button>
+            <button class="small success" onclick="openEditModal('${itemId}')">✏️ Éditer</button>
+            <button class="small danger" onclick="deleteEquipment('${itemId}')">🗑️ Supprimer</button>
+          </td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }
+
+    function viewDetails(id) {
+      const item = equipments.find(e => (e._id || e.id) === id);
+      if (item) {
+        const price = parseFloat(item.price) || 0;
+        const qty = parseInt(item.quantity) || 0;
+        const itemValue = (price * qty).toFixed(2);
+        
+        document.getElementById('detailsTitle').textContent = `Détails : ${item.name}`;
+        document.getElementById('detailsName').textContent = item.name || 'N/A';
+        document.getElementById('detailsCategory').textContent = item.category || 'N/A';
+        document.getElementById('detailsPrice').textContent = price.toFixed(2) + '€';
+        document.getElementById('detailsQuantity').textContent = qty + ' unités';
+        document.getElementById('detailsValue').textContent = itemValue + '€';
+        document.getElementById('detailsDescription').textContent = item.description || 'Aucune description';
+        
+        document.getElementById('detailsModal').classList.add('active');
+      }
+    }
+
+    function handleAddEquipment(event) {
+      event.preventDefault();
+      const data = {
+        id: Date.now().toString(),
+        name: document.getElementById('equipName').value,
+        category: document.getElementById('equipCategory').value,
+        price: parseFloat(document.getElementById('equipPrice').value),
+        quantity: parseInt(document.getElementById('equipQuantity').value) || getRandomQuantity(),
+        description: document.getElementById('equipDescription').value
+      };
+      equipments.push(data);
+      localStorage.setItem('equipments', JSON.stringify(equipments));
+      showAlert('✅ Équipement ajouté avec succès', 'success');
+      document.getElementById('equipmentForm').reset();
+      loadEquipments();
+    }
+
+    function openEditModal(id) {
+      const item = equipments.find(e => (e._id || e.id) === id);
+      if (item) {
+        document.getElementById('editEquipId').value = id;
+        document.getElementById('editEquipName').value = item.name;
+        document.getElementById('editEquipCategory').value = item.category;
+        document.getElementById('editEquipPrice').value = item.price;
+        document.getElementById('editEquipQuantity').value = item.quantity;
+        document.getElementById('editEquipDescription').value = item.description || '';
+        document.getElementById('editModal').classList.add('active');
+      }
+    }
+
+    function handleEditEquipment(event) {
+      event.preventDefault();
+      const id = document.getElementById('editEquipId').value;
+      const item = equipments.find(e => (e._id || e.id) === id);
+      if (item) {
+        item.name = document.getElementById('editEquipName').value;
+        item.category = document.getElementById('editEquipCategory').value;
+        item.price = parseFloat(document.getElementById('editEquipPrice').value);
+        item.quantity = parseInt(document.getElementById('editEquipQuantity').value);
+        item.description = document.getElementById('editEquipDescription').value;
+        localStorage.setItem('equipments', JSON.stringify(equipments));
+        showAlert('✅ Équipement mis à jour', 'success');
+        closeModal('editModal');
+        loadEquipments();
+      }
+    }
+
+    function deleteEquipment(id) {
+      if (confirm('Êtes-vous sûr de vouloir supprimer cet équipement ?')) {
+        equipments = equipments.filter(e => (e._id || e.id) !== id);
+        localStorage.setItem('equipments', JSON.stringify(equipments));
+        showAlert('✅ Équipement supprimé', 'success');
+        loadEquipments();
+      }
+    }
+
+    // ===== RÉSERVATIONS =====
+    async function loadReservations() {
+      try {
+        // Essayer de récupérer depuis l'API
+        const res = await fetch('/api/reservations', { credentials: 'include' });
+        if (res.ok) {
+          reservations = await res.json();
+        } else {
+          reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+        }
+      } catch (err) {
+        reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+        console.warn('API indisponible, utilisation du localStorage:', err);
+      }
+      renderReservationsTable(reservations);
+      updateReservationStats(reservations);
+    }
+
+    function updateReservationStats(items) {
+      document.getElementById('totalReservations').textContent = items.length;
+      const pending = items.filter(r => r.status === 'pending').length;
+      const confirmed = items.filter(r => r.status === 'confirmed').length;
+      document.getElementById('pendingReservations').textContent = pending;
+      document.getElementById('confirmedReservations').textContent = confirmed;
+    }
+
+    function renderReservationsTable(items) {
+      const container = document.getElementById('reservationsTableContainer');
+      if (items.length === 0) {
+        container.innerHTML = '<div class="empty-state"><p>Aucune réservation pour le moment.</p></div>';
+        return;
+      }
+      let html = '<table><thead><tr><th>ID</th><th>Utilisateur</th><th>Équipement</th><th>Dates</th><th>Statut</th><th>Actions</th></tr></thead><tbody>';
+      items.forEach(r => {
+        const resId = r._id || r.id;
+        html += `<tr>
+          <td>${resId || 'N/A'}</td>
+          <td>${r.userEmail || r.user?.email || 'N/A'}</td>
+          <td>${r.equipmentName || r.equipment?.name || 'N/A'}</td>
+          <td>${r.startDate || 'N/A'} → ${r.endDate || 'N/A'}</td>
+          <td><span class="status-badge ${r.status}">${r.status}</span></td>
+          <td class="action-btns">
+            <button class="small success" onclick="openEditReservationModal('${resId}')">✏️ Éditer</button>
+            <button class="small danger" onclick="deleteReservation('${resId}')">🗑️ Supprimer</button>
+          </td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }
+
+    function openEditReservationModal(id) {
+      const item = reservations.find(r => (r._id || r.id) === id);
+      if (item) {
+        document.getElementById('editResId').value = id;
+        document.getElementById('editResStatus').value = item.status;
+        document.getElementById('editReservationModal').classList.add('active');
+      }
+    }
+
+    function handleEditReservation(event) {
+      event.preventDefault();
+      const id = document.getElementById('editResId').value;
+      const item = reservations.find(r => (r._id || r.id) === id);
+      if (item) {
+        item.status = document.getElementById('editResStatus').value;
+        localStorage.setItem('reservations', JSON.stringify(reservations));
+        showAlert('✅ Réservation mise à jour', 'success');
+        closeModal('editReservationModal');
+        loadReservations();
+      }
+    }
+
+    function deleteReservation(id) {
+      if (confirm('Êtes-vous sûr de vouloir supprimer cette réservation ?')) {
+        reservations = reservations.filter(r => (r._id || r.id) !== id);
+        localStorage.setItem('reservations', JSON.stringify(reservations));
+        showAlert('✅ Réservation supprimée', 'success');
+        loadReservations();
+      }
+    }
+
+    // ===== UTILISATEURS =====
+    async function loadUsers() {
+      try {
+        // Essayer de récupérer depuis l'API
+        const res = await fetch('/api/users', { credentials: 'include' });
+        if (res.ok) {
+          users = await res.json();
+        } else {
+          users = JSON.parse(localStorage.getItem('users') || '[]');
+        }
+      } catch (err) {
+        users = JSON.parse(localStorage.getItem('users') || '[]');
+        console.warn('API indisponible, utilisation du localStorage:', err);
+      }
+      renderUsersTable(users);
+      updateUserStats(users);
+    }
+
+    function updateUserStats(items) {
+      document.getElementById('totalUsers').textContent = items.length;
+      const admins = items.filter(u => u.role === 'admin').length;
+      const active = items.filter(u => u.active !== false).length;
+      document.getElementById('adminUsers').textContent = admins;
+      document.getElementById('activeUsers').textContent = active;
+    }
+
+    function renderUsersTable(items) {
+      const container = document.getElementById('usersTableContainer');
+      if (items.length === 0) {
+        container.innerHTML = '<div class="empty-state"><p>Aucun utilisateur enregistré.</p></div>';
+        return;
+      }
+      let html = '<table><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Créé le</th><th>Actions</th></tr></thead><tbody>';
+      items.forEach(u => {
+        const createdAt = u.createdAt ? new Date(u.createdAt).toLocaleDateString('fr-FR') : 'N/A';
+        const statusBadge = u.active !== false ? 'active' : 'inactive';
+        const statusText = u.active !== false ? '🟢 Actif' : '🔴 Inactif';
+        const userEmail = u.email || 'N/A';
+        html += `<tr>
+          <td>${u.firstName || ''} ${u.lastName || ''}</td>
+          <td>${userEmail}</td>
+          <td>${u.role === 'admin' ? '🔐 Admin' : '👤 Utilisateur'}</td>
+          <td><span class="status-badge ${statusBadge}">${statusText}</span></td>
+          <td>${createdAt}</td>
+          <td class="action-btns">
+            <button class="small success" onclick="toggleUserStatus('${userEmail}')">
+              ${u.active !== false ? '⛔ Désactiver' : '✅ Activer'}
+            </button>
+          </td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }
+
+    function toggleUserStatus(email) {
+      const user = users.find(u => u.email === email);
+      if (user) {
+        user.active = user.active === false ? true : false;
+        localStorage.setItem('users', JSON.stringify(users));
+        showAlert('✅ Statut utilisateur mis à jour', 'success');
+        loadUsers();
+      }
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function logout() {
+      if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+        window.location.href = '/compte.html';
+      }
+    }
+
+    // Charger les données au démarrage
+    window.addEventListener('load', async function() {
+      initializeDefaultEquipments();
+      await loadEquipments();
+    });
+  </script>
+</body>
+</html>

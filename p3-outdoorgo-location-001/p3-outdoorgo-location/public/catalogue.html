@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutdoorGo Location - Catalogue</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Styles généraux */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header */
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo h1 {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    nav a:hover, nav a.active {
+      opacity: 0.9;
+      text-decoration: underline;
+    }
+    
+    .mobile-menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+    }
+    
+    /* Styles spécifiques à la page catalogue */
+    .catalogue-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    .catalogue-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .catalogue-title {
+      font-size: 2.5rem;
+      color: #2e7d32;
+      margin-bottom: 15px;
+    }
+
+    .catalogue-subtitle {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .catalogue-content {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 30px;
+    }
+
+    /* Filtres */
+    .filters-sidebar {
+      background: white;
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .filters-title {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: #2e7d32;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .filter-group:last-child {
+      border-bottom: none;
+    }
+
+    .filter-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-option input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #2e7d32;
+    }
+
+    .filter-option label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .price-range {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-inputs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .price-input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .price-slider {
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    .filter-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-apply {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-apply:hover {
+      background: #1b5e20;
+    }
+
+    .btn-reset {
+      background: white;
+      color: #666;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-reset:hover {
+      background: #f5f5f5;
+    }
+
+    /* Barre de recherche et tri */
+    .catalogue-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 45px 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .search-button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .sort-options {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .sort-select {
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .view-options {
+      display: flex;
+      gap: 10px;
+    }
+
+    .view-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .view-btn.active {
+      background: #2e7d32;
+      color: white;
+      border-color: #2e7d32;
+    }
+
+    /* Grille de produits */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ff9800;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .product-badge.popular {
+      background: #f44336;
+    }
+
+    .product-badge.new {
+      background: #2196f3;
+    }
+
+    .product-image {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .product-card:hover .product-actions {
+      opacity: 1;
+    }
+
+    .action-btn {
+      width: 36px;
+      height: 36px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .action-btn:hover {
+      background: #2e7d32;
+      color: white;
+    }
+
+    .action-btn.favorite {
+      color: #ff4444;
+    }
+
+    .action-btn.favorite.active {
+      background: #ff4444;
+      color: white;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-category {
+      font-size: 0.8rem;
+      color: #666;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .product-description {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .product-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .product-feature {
+      background: #f5f5f5;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .product-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #2e7d32;
+    }
+
+    .price-period {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 15px;
+    }
+
+    .rating-stars {
+      color: #ffc107;
+    }
+
+    .rating-count {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .product-stock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+    }
+
+    .stock-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stock-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .stock-dot.high {
+      background: #4caf50;
+    }
+
+    .stock-dot.medium {
+      background: #ff9800;
+    }
+
+    .stock-dot.low {
+      background: #f44336;
+    }
+
+    .stock-dot.out {
+      background: #9e9e9e;
+    }
+
+    .stock-count {
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    .btn-add-to-cart {
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .btn-add-to-cart:hover:not(:disabled) {
+      background: #1b5e20;
+    }
+
+    .btn-add-to-cart:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    /* Vue liste */
+    .product-list .product-card {
+      display: flex;
+      height: 200px;
+    }
+
+    .product-list .product-image {
+      width: 200px;
+      height: 100%;
+      flex-shrink: 0;
+    }
+
+    .product-list .product-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-list .product-main-info {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .product-list .product-details {
+      flex: 1;
+    }
+
+    .product-list .product-actions-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 120px;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 50px;
+    }
+
+    .pagination-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .pagination-btn.active {
+      background: #2e7d32;
+      color: white;
+      border-color: #2e7d32;
+    }
+
+    .pagination-btn:hover:not(.active) {
+      background: #f5f5f5;
+    }
+
+    .pagination-dots {
+      padding: 0 5px;
+    }
+
+    /* Résultats de recherche */
+    .results-info {
+      margin-bottom: 20px;
+      color: #666;
+    }
+
+    /* Notification */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 10000;
+      animation: slideIn 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 400px;
+    }
+
+    .notification.success {
+      background: #4caf50;
+      color: white;
+    }
+
+    .notification.error {
+      background: #f44336;
+      color: white;
+    }
+
+    .notification.info {
+      background: #2196f3;
+      color: white;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    /* Cart counter */
+    .cart-counter {
+      display: inline-block;
+      background: #f44336;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.7rem;
+      text-align: center;
+      line-height: 18px;
+      margin-left: 5px;
+      vertical-align: top;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .catalogue-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .filters-sidebar {
+        position: static;
+      }
+      
+      .catalogue-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .search-box {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .product-list .product-card {
+        flex-direction: column;
+        height: auto;
+      }
+      
+      .product-list .product-image {
+        width: 100%;
+        height: 200px;
+      }
+      
+      .product-list .product-main-info {
+        flex-direction: column;
+      }
+      
+      .product-list .product-actions-column {
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .catalogue-container {
+        padding: 15px 10px;
+      }
+      
+      .catalogue-title {
+        font-size: 2rem;
+      }
+      
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <h1><i class="fas fa-mountain"></i> OutdoorGo Location</h1>
+        </div>
+        <nav>
+          <a href="index.html">Accueil</a>
+          <a href="catalogue.html" class="active">Catalogue</a>
+          <a href="panier.html"><i class="fas fa-shopping-cart"></i> Panier <span class="cart-counter" id="cart-counter"></span></a>
+          <a href="compte.html"><i class="fas fa-user"></i> Mon compte</a>
+        </nav>
+        <div class="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="catalogue-container">
+      <div class="catalogue-header">
+        <h1 class="catalogue-title">Notre Catalogue d'Équipements</h1>
+        <p class="catalogue-subtitle">Découvrez notre sélection d'équipements outdoor de qualité disponibles à la location pour toutes vos aventures</p>
+      </div>
+
+      <div class="catalogue-content">
+        <!-- Filtres -->
+        <aside class="filters-sidebar">
+          <h2 class="filters-title">
+            <span>Filtres</span>
+            <span id="filter-count">0</span>
+          </h2>
+
+          <!-- Catégories -->
+          <div class="filter-group">
+            <label class="filter-label">Catégories</label>
+            <div class="filter-options">
+              <div class="filter-option">
+                <input type="checkbox" id="cat-tentes" value="tentes">
+                <label for="cat-tentes">Tentes</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="cat-sacs" value="sacs">
+                <label for="cat-sacs">Sacs de couchage</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="cat-sacs-dos" value="sacs-dos">
+                <label for="cat-sacs-dos">Sacs à dos</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="cat-cuisine" value="cuisine">
+                <label for="cat-cuisine">Cuisine</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="cat-velos" value="velos">
+                <label for="cat-velos">Vélos</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="cat-ski" value="ski">
+                <label for="cat-ski">Ski & Snowboard</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="cat-autres" value="autres">
+                <label for="cat-autres">Autres</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prix -->
+          <div class="filter-group">
+            <label class="filter-label">Prix par jour</label>
+            <div class="price-range">
+              <div class="price-inputs">
+                <input type="number" class="price-input" id="price-min" placeholder="Min" min="0">
+                <input type="number" class="price-input" id="price-max" placeholder="Max" min="0">
+              </div>
+              <input type="range" class="price-slider" id="price-range" min="0" max="100" value="100">
+            </div>
+          </div>
+
+          <!-- Stock -->
+          <div class="filter-group">
+            <label class="filter-label">Disponibilité</label>
+            <div class="filter-options">
+              <div class="filter-option">
+                <input type="checkbox" id="stock-high" value="high">
+                <label for="stock-high">En stock</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="stock-low" value="low">
+                <label for="stock-low">Stock limité</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="stock-out" value="out">
+                <label for="stock-out">Rupture de stock</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Évaluation -->
+          <div class="filter-group">
+            <label class="filter-label">Évaluation</label>
+            <div class="filter-options">
+              <div class="filter-option">
+                <input type="checkbox" id="rating-5" value="5">
+                <label for="rating-5">
+                  <span class="rating-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  </span>
+                  & plus
+                </label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="rating-4" value="4">
+                <label for="rating-4">
+                  <span class="rating-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                  </span>
+                  & plus
+                </label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="rating-3" value="3">
+                <label for="rating-3">
+                  <span class="rating-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                  </span>
+                  & plus
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions des filtres -->
+          <div class="filter-actions">
+            <button class="btn-apply" id="apply-filters">Appliquer les filtres</button>
+            <button class="btn-reset" id="reset-filters">Réinitialiser</button>
+          </div>
+        </aside>
+
+        <!-- Contenu principal -->
+        <div class="catalogue-main">
+          <!-- Barre d'outils -->
+          <div class="catalogue-toolbar">
+            <div class="search-box">
+              <input type="text" class="search-input" id="search-input" placeholder="Rechercher un équipement...">
+              <button class="search-button" id="search-button">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+
+            <div class="sort-options">
+              <span class="sort-label">Trier par:</span>
+              <select class="sort-select" id="sort-select">
+                <option value="popularity">Popularité</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="name">Nom</option>
+                <option value="rating">Évaluation</option>
+                <option value="stock">Stock</option>
+              </select>
+            </div>
+
+            <div class="view-options">
+              <button class="view-btn active" id="view-grid" title="Vue grille">
+                <i class="fas fa-th"></i>
+              </button>
+              <button class="view-btn" id="view-list" title="Vue liste">
+                <i class="fas fa-list"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Informations résultats -->
+          <div class="results-info">
+            <span id="results-count">12 équipements</span> trouvés
+          </div>
+
+          <!-- Grille de produits -->
+          <div class="product-grid" id="product-grid">
+            <!-- Les produits seront générés dynamiquement par JavaScript -->
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination" id="pagination">
+            <button class="pagination-btn" id="prev-page">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">2</button>
+            <button class="pagination-btn">3</button>
+            <span class="pagination-dots">...</span>
+            <button class="pagination-btn">8</button>
+            <button class="pagination-btn" id="next-page">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Données des produits (identiques à seed.txt)
+    const products = [
+      {
+        id: 1,
+        name: "Tente 4 places",
+        category: "tentes",
+        price: 35,
+        image: "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Tente spacieuse pour 4 personnes, idéale pour les familles et les groupes.",
+        features: ["4 places", "Imperméable", "Facile à monter"],
+        rating: 4.5,
+        ratingCount: 42,
+        availability: "high",
+        badge: "popular",
+        stock: 8
+      },
+      {
+        id: 2,
+        name: "VTT tout-suspendu",
+        category: "velos",
+        price: 55,
+        image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "VTT performant pour les sentiers techniques et les descentes.",
+        features: ["Suspension complète", "Freins à disque", "Cadre aluminium"],
+        rating: 4.8,
+        ratingCount: 28,
+        availability: "medium",
+        badge: "popular",
+        stock: 3
+      },
+      {
+        id: 3,
+        name: "Sac de couchage -5°C",
+        category: "sacs",
+        price: 17,
+        image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Confortable jusqu'à -5°C, idéal pour le camping d'automne.",
+        features: ["-5°C", "Isolation synthétique", "1.8kg"],
+        rating: 4.2,
+        ratingCount: 35,
+        availability: "high",
+        badge: null,
+        stock: 12
+      },
+      {
+        id: 4,
+        name: "Pack ski adulte",
+        category: "ski",
+        price: 48,
+        image: "https://images.unsplash.com/photo-1551524165-23c6e47ff0c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Skis, bâtons et chaussures inclus. Taille unique ajustable.",
+        features: ["Skis + bâtons", "Chaussures incluses", "Taille ajustable"],
+        rating: 4.6,
+        ratingCount: 19,
+        availability: "low",
+        badge: "new",
+        stock: 2
+      },
+      {
+        id: 5,
+        name: "Sac à dos 60L",
+        category: "sacs-dos",
+        price: 21,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Sac à dos spacieux avec système de ventilation dorsal.",
+        features: ["60 litres", "Ventilation dorsale", "Multiple poches"],
+        rating: 4.4,
+        ratingCount: 31,
+        availability: "high",
+        badge: null,
+        stock: 15
+      },
+      {
+        id: 6,
+        name: "Réchaud de camping",
+        category: "cuisine",
+        price: 11,
+        image: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Léger et compact, parfait pour les randonnées.",
+        features: ["Compact", "Léger", "Rapide"],
+        rating: 4.0,
+        ratingCount: 22,
+        availability: "high",
+        badge: null,
+        stock: 10
+      },
+      {
+        id: 7,
+        name: "Tente 2 places",
+        category: "tentes",
+        price: 25,
+        image: "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Tente légère et compacte pour 2 personnes.",
+        features: ["2 places", "Ultra-léger", "Montage rapide"],
+        rating: 4.3,
+        ratingCount: 27,
+        availability: "high",
+        badge: null,
+        stock: 6
+      },
+      {
+        id: 8,
+        name: "Kayak simple",
+        category: "autres",
+        price: 48,
+        image: "https://images.unsplash.com/photo-1541625602330-2277a4c46182?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Kayak monoplace stable, idéal pour les débutants.",
+        features: ["Monoplace", "Stable", "Pagaie incluse"],
+        rating: 4.7,
+        ratingCount: 15,
+        availability: "medium",
+        badge: "new",
+        stock: 4
+      },
+      {
+        id: 9,
+        name: "Sac de couchage 0°C",
+        category: "sacs",
+        price: 14,
+        image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Sac de couchage compact pour températures douces.",
+        features: ["0°C", "Compact", "1.2kg"],
+        rating: 3.9,
+        ratingCount: 18,
+        availability: "high",
+        badge: null,
+        stock: 9
+      },
+      {
+        id: 10,
+        name: "Vélo de route",
+        category: "velos",
+        price: 41,
+        image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Vélo de route léger pour les longues distances.",
+        features: ["Cadre carbone", "Ultra-léger", "Pneus haute pression"],
+        rating: 4.5,
+        ratingCount: 24,
+        availability: "low",
+        badge: null,
+        stock: 1
+      },
+      {
+        id: 11,
+        name: "Réfrigérateur portable",
+        category: "cuisine",
+        price: 28,
+        image: "https://images.unsplash.com/photo-1578645510447-e4b6cdf10102?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Gardez vos aliments au frais pendant vos aventures.",
+        features: ["Portable", "Énergie solaire", "30L"],
+        rating: 4.1,
+        ratingCount: 12,
+        availability: "medium",
+        badge: null,
+        stock: 5
+      },
+      {
+        id: 12,
+        name: "Tente familiale 6 places",
+        category: "tentes",
+        price: 48,
+        image: "https://images.unsplash.com/photo-1571868095968-2b1f8b1a4d4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        description: "Tente spacieuse pour famille ou groupe de 6 personnes.",
+        features: ["6 places", "2 chambres", "Grand espace vie"],
+        rating: 4.6,
+        ratingCount: 33,
+        availability: "high",
+        badge: "popular",
+        stock: 7
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const productGrid = document.getElementById('product-grid');
+      const searchInput = document.getElementById('search-input');
+      const searchButton = document.getElementById('search-button');
+      const sortSelect = document.getElementById('sort-select');
+      const viewGridBtn = document.getElementById('view-grid');
+      const viewListBtn = document.getElementById('view-list');
+      const applyFiltersBtn = document.getElementById('apply-filters');
+      const resetFiltersBtn = document.getElementById('reset-filters');
+      const resultsCount = document.getElementById('results-count');
+      const filterCount = document.getElementById('filter-count');
+      const cartCounter = document.getElementById('cart-counter');
+      const priceMinInput = document.getElementById('price-min');
+      const priceMaxInput = document.getElementById('price-max');
+      const priceRange = document.getElementById('price-range');
+
+      let currentView = 'grid';
+      let filteredProducts = [...products];
+      let activeFilters = {
+        categories: [],
+        priceMin: 0,
+        priceMax: 100,
+        stock: [],
+        ratings: []
+      };
+
+      // Initialisation
+      initializeCatalogue();
+
+      function initializeCatalogue() {
+        // Initialiser les prix max
+        const maxPrice = Math.max(...products.map(p => p.price));
+        if (priceRange) {
+          priceRange.max = maxPrice;
+          priceRange.value = maxPrice;
+        }
+        if (priceMaxInput) {
+          priceMaxInput.placeholder = `Max (${maxPrice})`;
+        }
+        
+        activeFilters.priceMax = maxPrice;
+        
+        // Rendre les produits
+        renderProducts(filteredProducts);
+        
+        // Gérer le filtrage par catégorie depuis l'URL
+        handleCategoryFilter();
+        
+        // Mettre à jour le compteur de panier
+        updateCartCounter();
+        
+        // Configurer les événements
+        setupEventListeners();
+      }
+
+      function setupEventListeners() {
+        // Recherche
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keyup', function(e) {
+          if (e.key === 'Enter') {
+            performSearch();
+          }
+        });
+
+        // Tri
+        sortSelect.addEventListener('change', function() {
+          sortProducts(this.value);
+          renderProducts(filteredProducts);
+        });
+
+        // Changement de vue
+        viewGridBtn.addEventListener('click', function() {
+          currentView = 'grid';
+          viewGridBtn.classList.add('active');
+          viewListBtn.classList.remove('active');
+          productGrid.classList.remove('product-list');
+          renderProducts(filteredProducts);
+        });
+
+        viewListBtn.addEventListener('click', function() {
+          currentView = 'list';
+          viewListBtn.classList.add('active');
+          viewGridBtn.classList.remove('active');
+          productGrid.classList.add('product-list');
+          renderProducts(filteredProducts);
+        });
+
+        // Filtres
+        applyFiltersBtn.addEventListener('click', applyFilters);
+        resetFiltersBtn.addEventListener('click', resetFilters);
+
+        // Gestion du slider de prix
+        if (priceRange) {
+          priceRange.addEventListener('input', function() {
+            if (priceMaxInput) {
+              priceMaxInput.value = this.value;
+            }
+            activeFilters.priceMax = parseInt(this.value);
+          });
+        }
+
+        if (priceMinInput) {
+          priceMinInput.addEventListener('change', function() {
+            activeFilters.priceMin = parseInt(this.value) || 0;
+          });
+        }
+
+        if (priceMaxInput) {
+          priceMaxInput.addEventListener('change', function() {
+            activeFilters.priceMax = parseInt(this.value) || activeFilters.priceMax;
+            if (priceRange) {
+              priceRange.value = activeFilters.priceMax;
+            }
+          });
+        }
+      }
+
+      function handleCategoryFilter() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+        
+        if (category) {
+          const categoryMap = {
+            'randonnee': 'sacs-dos',
+            'camping': 'tentes',
+            'velo': 'velos', 
+            'hiver': 'ski'
+          };
+          
+          const filterValue = categoryMap[category];
+          if (filterValue) {
+            const checkbox = document.querySelector(`input[value="${filterValue}"]`);
+            if (checkbox) {
+              checkbox.checked = true;
+              applyFilters();
+            }
+          }
+        }
+      }
+
+      function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        if (searchTerm === '') {
+          filteredProducts = [...products];
+        } else {
+          filteredProducts = products.filter(product => 
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm) ||
+            getCategoryName(product.category).toLowerCase().includes(searchTerm)
+          );
+        }
+        applyFilters();
+      }
+
+      function sortProducts(criteria) {
+        switch(criteria) {
+          case 'price-asc':
+            filteredProducts.sort((a, b) => a.price - b.price);
+            break;
+          case 'price-desc':
+            filteredProducts.sort((a, b) => b.price - a.price);
+            break;
+          case 'name':
+            filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          case 'rating':
+            filteredProducts.sort((a, b) => b.rating - a.rating);
+            break;
+          case 'stock':
+            filteredProducts.sort((a, b) => b.stock - a.stock);
+            break;
+          default: // popularity
+            filteredProducts.sort((a, b) => b.ratingCount - a.ratingCount);
+        }
+      }
+
+      function applyFilters() {
+        // Récupérer les catégories sélectionnées
+        activeFilters.categories = [];
+        document.querySelectorAll('input[type="checkbox"][value]:checked').forEach(checkbox => {
+          if (['tentes', 'sacs', 'sacs-dos', 'cuisine', 'velos', 'ski', 'autres'].includes(checkbox.value)) {
+            activeFilters.categories.push(checkbox.value);
+          }
+        });
+
+        // Récupérer les filtres de stock
+        activeFilters.stock = [];
+        if (document.getElementById('stock-high')?.checked) {
+          activeFilters.stock.push('high');
+        }
+        if (document.getElementById('stock-low')?.checked) {
+          activeFilters.stock.push('low');
+        }
+        if (document.getElementById('stock-out')?.checked) {
+          activeFilters.stock.push('out');
+        }
+
+        // Récupérer les évaluations sélectionnées
+        activeFilters.ratings = [];
+        document.querySelectorAll('input[type="checkbox"][value]:checked').forEach(checkbox => {
+          if (['5', '4', '3'].includes(checkbox.value)) {
+            activeFilters.ratings.push(parseInt(checkbox.value));
+          }
+        });
+
+        // Appliquer les filtres
+        filteredProducts = products.filter(product => {
+          // Filtre par catégorie
+          if (activeFilters.categories.length > 0 && !activeFilters.categories.includes(product.category)) {
+            return false;
+          }
+
+          // Filtre par prix
+          if (product.price < activeFilters.priceMin || product.price > activeFilters.priceMax) {
+            return false;
+          }
+
+          // Filtre par stock
+          if (activeFilters.stock.length > 0) {
+            const stockStatus = getStockStatus(product.stock);
+            if (!activeFilters.stock.includes(stockStatus)) {
+              return false;
+            }
+          }
+
+          // Filtre par évaluation
+          if (activeFilters.ratings.length > 0) {
+            const minRating = Math.min(...activeFilters.ratings);
+            if (product.rating < minRating) {
+              return false;
+            }
+          }
+
+          return true;
+        });
+
+        // Appliquer le tri actuel
+        sortProducts(sortSelect.value);
+
+        // Mettre à jour l'affichage
+        renderProducts(filteredProducts);
+
+        // Mettre à jour le compteur de filtres
+        updateFilterCount();
+      }
+
+      function resetFilters() {
+        // Réinitialiser tous les champs de filtre
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+          checkbox.checked = false;
+        });
+        
+        if (priceMinInput) priceMinInput.value = '';
+        if (priceMaxInput) priceMaxInput.value = '';
+        if (priceRange) {
+          priceRange.value = priceRange.max;
+        }
+        if (searchInput) {
+          searchInput.value = '';
+        }
+
+        // Réinitialiser les filtres actifs
+        const maxPrice = Math.max(...products.map(p => p.price));
+        activeFilters = {
+          categories: [],
+          priceMin: 0,
+          priceMax: maxPrice,
+          stock: [],
+          ratings: []
+        };
+
+        // Réinitialiser les produits
+        filteredProducts = [...products];
+        sortProducts(sortSelect.value);
+        renderProducts(filteredProducts);
+        updateFilterCount();
+      }
+
+      function updateFilterCount() {
+        let count = 0;
+        if (activeFilters.categories.length > 0) count++;
+        if (activeFilters.priceMin > 0 || activeFilters.priceMax < 100) count++;
+        if (activeFilters.stock.length > 0) count++;
+        if (activeFilters.ratings.length > 0) count++;
+        
+        filterCount.textContent = count;
+      }
+
+      function renderProducts(productsToRender) {
+        productGrid.innerHTML = '';
+        
+        if (productsToRender.length === 0) {
+          productGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+              <i class="fas fa-search" style="font-size: 3rem; color: #e0e0e0; margin-bottom: 20px;"></i>
+              <h3 style="color: #666; margin-bottom: 10px;">Aucun équipement trouvé</h3>
+              <p style="color: #999;">Essayez de modifier vos critères de recherche ou de filtrage</p>
+              <button onclick="resetFilters()" class="btn-reset" style="margin-top: 15px;">
+                <i class="fas fa-redo"></i> Réinitialiser les filtres
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        productsToRender.forEach(product => {
+          const productElement = createProductElement(product);
+          productGrid.appendChild(productElement);
+        });
+
+        // Mettre à jour le compteur de résultats
+        resultsCount.textContent = `${productsToRender.length} équipement${productsToRender.length > 1 ? 's' : ''}`;
+      }
+
+      function createProductElement(product) {
+        const productDiv = document.createElement('div');
+        productDiv.className = 'product-card';
+        
+        // Vérifier si le produit est en favoris
+        const isFavorite = checkIfFavorite(product.id);
+        
+        // Vérifier le stock disponible (stock total - quantité dans le panier)
+        const availableStock = getAvailableStock(product.id, product.stock);
+        const stockStatus = getStockStatus(availableStock);
+        const isOutOfStock = availableStock <= 0;
+        
+        // Badge
+        let badgeHTML = '';
+        if (product.badge) {
+          let badgeClass = product.badge;
+          let badgeText = product.badge === 'popular' ? 'Populaire' : 'Nouveau';
+          badgeHTML = `<div class="product-badge ${badgeClass}">${badgeText}</div>`;
+        }
+
+        // Étoiles de notation
+        const starsHTML = generateStars(product.rating);
+
+        // Stock
+        const stockDotClass = getStockDotClass(stockStatus);
+        const stockText = getStockText(stockStatus, availableStock);
+
+        productDiv.innerHTML = `
+          ${badgeHTML}
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <div class="product-actions">
+              <button class="action-btn favorite ${isFavorite ? 'active' : ''}" 
+                      data-product-id="${product.id}"
+                      title="${isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}">
+                <i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i>
+              </button>
+              <button class="action-btn" 
+                      data-product-id="${product.id}"
+                      title="Vue rapide">
+                <i class="far fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${getCategoryName(product.category)}</div>
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            
+            <div class="product-features">
+              ${product.features.map(feature => `<span class="product-feature">${feature}</span>`).join('')}
+            </div>
+            
+            <div class="product-price">
+              <div>
+                <span class="price">${product.price}$CAD</span>
+                <span class="price-period">/ jour</span>
+              </div>
+              <div class="product-rating">
+                <div class="rating-stars">${starsHTML}</div>
+                <div class="rating-count">(${product.ratingCount})</div>
+              </div>
+            </div>
+            
+            <div class="product-stock">
+              <div class="stock-indicator">
+                <span class="stock-dot ${stockDotClass}"></span>
+                <span>${stockText}</span>
+              </div>
+              ${availableStock > 0 ? `<span class="stock-count">${availableStock} disponible${availableStock > 1 ? 's' : ''}</span>` : ''}
+            </div>
+            
+            <button class="btn-add-to-cart" 
+                    data-product-id="${product.id}"
+                    ${isOutOfStock ? 'disabled' : ''}>
+              <i class="fas fa-cart-plus"></i>
+              ${isOutOfStock ? 'Rupture de stock' : 'Ajouter au panier'}
+            </button>
+          </div>
+        `;
+
+        // Ajouter les événements
+        const favoriteBtn = productDiv.querySelector('.favorite');
+        const addToCartBtn = productDiv.querySelector('.btn-add-to-cart');
+
+        favoriteBtn.addEventListener('click', function() {
+          toggleFavorite(product.id, this);
+        });
+
+        if (!isOutOfStock) {
+          addToCartBtn.addEventListener('click', function() {
+            addToCart(product.id);
+          });
+        }
+
+        return productDiv;
+      }
+
+      function generateStars(rating) {
+        let stars = '';
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 >= 0.5;
+        
+        for (let i = 1; i <= 5; i++) {
+          if (i <= fullStars) {
+            stars += '<i class="fas fa-star"></i>';
+          } else if (i === fullStars + 1 && hasHalfStar) {
+            stars += '<i class="fas fa-star-half-alt"></i>';
+          } else {
+            stars += '<i class="far fa-star"></i>';
+          }
+        }
+        
+        return stars;
+      }
+
+      function getCategoryName(category) {
+        const categories = {
+          'tentes': 'Tentes',
+          'sacs': 'Sacs de couchage',
+          'sacs-dos': 'Sacs à dos',
+          'cuisine': 'Cuisine',
+          'velos': 'Vélos',
+          'ski': 'Ski & Snowboard',
+          'autres': 'Autres'
+        };
+        return categories[category] || 'Autres';
+      }
+
+      function getStockStatus(stock) {
+        if (stock === 0) return 'out';
+        if (stock <= 2) return 'low';
+        if (stock <= 5) return 'medium';
+        return 'high';
+      }
+
+      function getStockDotClass(stockStatus) {
+        switch(stockStatus) {
+          case 'high': return 'high';
+          case 'medium': return 'medium';
+          case 'low': return 'low';
+          case 'out': return 'out';
+          default: return '';
+        }
+      }
+
+      function getStockText(stockStatus, stock) {
+        switch(stockStatus) {
+          case 'high': return 'En stock';
+          case 'medium': return 'Stock moyen';
+          case 'low': return 'Stock limité';
+          case 'out': return 'Rupture de stock';
+          default: return 'Stock inconnu';
+        }
+      }
+
+      function getAvailableStock(productId, totalStock) {
+        const cart = JSON.parse(localStorage.getItem('outdoorgoCart') || '[]');
+        const cartItem = cart.find(item => item.id === productId);
+        const reservedQuantity = cartItem ? cartItem.quantity : 0;
+        return Math.max(0, totalStock - reservedQuantity);
+      }
+
+      function checkIfFavorite(productId) {
+        const favorites = JSON.parse(localStorage.getItem('outdoorgoFavorites') || '[]');
+        return favorites.some(fav => fav.id === productId);
+      }
+
+      function toggleFavorite(productId, button) {
+        const favorites = JSON.parse(localStorage.getItem('outdoorgoFavorites') || '[]');
+        const product = products.find(p => p.id === productId);
+        
+        if (!product) return;
+        
+        const existingIndex = favorites.findIndex(fav => fav.id === productId);
+        
+        if (existingIndex >= 0) {
+          // Retirer des favoris
+          favorites.splice(existingIndex, 1);
+          button.classList.remove('active');
+          button.querySelector('i').className = 'far fa-heart';
+          button.title = 'Ajouter aux favoris';
+          showNotification(`"${product.name}" retiré des favoris`, 'info');
+        } else {
+          // Ajouter aux favoris
+          const favoriteItem = {
+            id: product.id,
+            name: product.name,
+            category: product.category,
+            price: product.price,
+            image: product.image,
+            description: product.description,
+            features: product.features,
+            rating: product.rating
+          };
+          
+          favorites.push(favoriteItem);
+          button.classList.add('active');
+          button.querySelector('i').className = 'fas fa-heart';
+          button.title = 'Retirer des favoris';
+          showNotification(`"${product.name}" ajouté aux favoris`, 'success');
+        }
+        
+        localStorage.setItem('outdoorgoFavorites', JSON.stringify(favorites));
+      }
+
+      function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        
+        if (!product) {
+          showNotification('Produit non trouvé', 'error');
+          return;
+        }
+        
+        // Vérifier le stock disponible
+        const availableStock = getAvailableStock(productId, product.stock);
+        if (availableStock <= 0) {
+          showNotification('Ce produit est en rupture de stock', 'error');
+          return;
+        }
+        
+        // Récupérer le panier actuel
+        let cart = JSON.parse(localStorage.getItem('outdoorgoCart') || '[]');
+        
+        // Vérifier si le produit est déjà dans le panier
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+          // Vérifier si on peut ajouter plus que le stock disponible
+          if (existingItem.quantity >= availableStock) {
+            showNotification(`Stock limité: seulement ${availableStock} disponible(s)`, 'error');
+            return;
+          }
+          existingItem.quantity += 1;
+        } else {
+          // Ajouter le produit avec des dates par défaut
+          const today = new Date();
+          const startDate = new Date(today);
+          startDate.setDate(today.getDate() + 1);
+          
+          const endDate = new Date(startDate);
+          endDate.setDate(startDate.getDate() + 3);
+          
+          cart.push({
+            id: product.id,
+            name: product.name,
+            category: product.category,
+            price: product.price,
+            image: product.image,
+            description: product.description,
+            features: product.features,
+            quantity: 1,
+            startDate: startDate.toISOString().split('T')[0],
+            endDate: endDate.toISOString().split('T')[0],
+            maxStock: product.stock
+          });
+        }
+        
+        // Sauvegarder le panier
+        localStorage.setItem('outdoorgoCart', JSON.stringify(cart));
+        
+        // Mettre à jour l'affichage
+        renderProducts(filteredProducts);
+        
+        // Mettre à jour le compteur de panier
+        updateCartCounter();
+        
+        // Afficher une notification
+        showNotification(`"${product.name}" ajouté au panier`, 'success');
+      }
+
+      function updateCartCounter() {
+        const cart = JSON.parse(localStorage.getItem('outdoorgoCart') || '[]');
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        
+        if (cartCounter) {
+          cartCounter.textContent = totalItems;
+          if (totalItems > 0) {
+            cartCounter.style.display = 'inline-block';
+          } else {
+            cartCounter.style.display = 'none';
+          }
+        }
+      }
+
+      function showNotification(message, type = 'success') {
+        // Supprimer les notifications existantes
+        const existingNotifications = document.querySelectorAll('.notification');
+        existingNotifications.forEach(notification => {
+          notification.remove();
+        });
+        
+        // Créer la notification
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+          <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+          <span>${message}</span>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Supprimer la notification après 3 secondes
+        setTimeout(() => {
+          notification.style.animation = 'slideOut 0.3s ease';
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.parentNode.removeChild(notification);
+            }
+          }, 300);
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
